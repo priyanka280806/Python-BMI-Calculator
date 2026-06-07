@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            margin: 5px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>BMI Calculator</h1>
+
+        <form method="POST">
+            <label>Weight (kg):</label><br>
+            <input type="number" name="weight" step="any" required><br><br>
+
+            <label>Height (m):</label><br>
+            <input type="number" name="height" step="any" required><br><br>
+
+            <button type="submit">Calculate BMI</button>
+        </form>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        {% if bmi %}
+            <p>Your BMI: {{ "%.2f"|format(bmi) }}</p>
+            <p>Category: {{ category }}</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
